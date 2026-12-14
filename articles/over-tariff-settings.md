@@ -68,7 +68,7 @@ Set your block as a percentage or a £ cap over tariff, then choose Complete.
 
 ## Try it yourself
 
-:::demo https://app.storylane.io/demo/qwsp1xosyr4d
+:::demo https://app.storylane.io/demo/xn8aklkiuznl
 
 ## Watch how it works
 
