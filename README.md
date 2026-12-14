@@ -23,6 +23,21 @@ The short overview people see when they open the dropdown.
 
 Add `articles/<name>.md` with the same `title`, `date` and `type` lines, then the article in Markdown. Use `## Heading` for headings and `- ` for lists. Wrap a highlighted box in `:::callout` and `:::` lines. Point the entry at it with `article: <name>`.
 
+## Good to know facts
+
+Optional lines in an article's front matter. Each one you add shows in a "Good to know" box under the article; `who` and `availability` also show in the changelog dropdown. Add them to an entry instead when it has no article.
+
+```
+who: Account admins
+availability: Available now. Get in touch and we'll add it to your e-CASS Web.
+works on: Orders placed on e-CASS Web or e-CASS on your PMR
+applies to: One pharmacy, or across a group of pharmacies
+where: Settings > Ordering > Over-tariff blocks
+replaces: What's different from before
+video: https://link-to-the-tella-video
+help: Who to ask
+```
+
 ## Files
 
 - `assets/style.css`: the shared style kit (palette, type, badges, tabs, panels).

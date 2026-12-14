@@ -13,6 +13,18 @@ TYPES = {  # value in front matter: (badge label, tab label)
     'improvement': ('Improvement', 'Improvements'),
     'announcement': ('Announcement', 'Announcements'),
 }
+# Optional "Good to know" facts, in display order: front matter key -> label
+FACTS = [
+    ('who', 'Who can use it'),
+    ('availability', 'Availability'),
+    ('works on', 'Works on'),
+    ('applies to', 'Applies to'),
+    ('where', 'Where to find it'),
+    ('replaces', 'What changes'),
+    ('video', 'How-to video'),
+    ('help', 'Need a hand?'),
+]
+SHORT_FACTS = ('who', 'availability')  # shown in the changelog dropdown
 MONTHS = 'January February March April May June July August September October November December'.split()
 CHEV_DOWN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
 ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -46,6 +58,17 @@ def md(text):
     return markdown.markdown(text, extensions=['md_in_html', 'sane_lists'])
 
 
+def facts(meta, keys=None):
+    rows = []
+    for k, label in FACTS:
+        v = meta.get(k)
+        if not v or (keys and k not in keys):
+            continue
+        val = f'<a href="{e(v)}" target="_top">Watch the video</a>' if k == 'video' else e(v)
+        rows.append(f'<div><dt>{label}</dt><dd>{val}</dd></div>')
+    return rows
+
+
 def day(d): return f'{d.day} {MONTHS[d.month-1][:3]}'
 def long_date(d): return f'{d.day} {MONTHS[d.month-1]} {d.year}'
 
@@ -74,7 +97,7 @@ def page(title, body, cls='', depth=0):
 '''
 
 
-def build_index(entries):
+def build_index(entries, articles):
     counts = {t: sum(1 for m, _ in entries if m['type'] == t) for t in TYPES}
     tabs = [f'<button type="button" data-type="all" aria-pressed="true">All <span class="n">{len(entries)}</span></button>']
     tabs += [f'<button type="button" data-type="{t}" aria-pressed="false">{e(lab[1])} <span class="n">{counts[t]}</span></button>' for t, lab in TYPES.items()]
@@ -89,8 +112,12 @@ def build_index(entries):
         rows = []
         for meta, body in items:
             more = ''
+            src = dict(articles.get(meta.get('article'), ({}, ''))[0]); src.update({k: v for k, v in meta.items() if k in dict(FACTS)})
+            short = facts(src, SHORT_FACTS)
+            if short:
+                more += f'<dl class="facts-mini">{"".join(short)}</dl>'
             if meta.get('article'):
-                more = f'<p><a class="more" href="articles/{e(meta["article"])}.html" target="_top">Read the full update {ARROW}</a></p>'
+                more += f'<p><a class="more" href="articles/{e(meta["article"])}.html" target="_top">Read the full update {ARROW}</a></p>'
             rows.append(f'''<article class="entry" id="{e(meta['slug'])}" data-type="{meta['type']}">
 <time datetime="{meta['date'].isoformat()}">{day(meta['date'])}</time>
 <details>
@@ -137,6 +164,8 @@ def build_index(entries):
 
 def build_article(meta, body):
     t = meta['type']
+    rows = facts(meta)
+    good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Good to know</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
     html_body = f'''<header class="brand"><div class="in">
 <img class="cam" src="../assets/logos/cambrian-blue.png" alt="Cambrian Alliance Group" width="140" height="34">
 <span class="div" aria-hidden="true"></span>
@@ -147,6 +176,7 @@ def build_article(meta, body):
 <p class="meta"><span class="badge {t}">{TYPES[t][0]}</span><time datetime="{meta['date'].isoformat()}">{long_date(meta['date'])}</time></p>
 <h1>{e(meta['title'])}</h1>
 <div class="prose">{md(body)}</div>
+{good_to_know}
 </main>'''
     return page(f"{meta['title']} | e-CASS", html_body, 'article', depth=1)
 
@@ -173,7 +203,7 @@ def main():
     for slug, (meta, body) in articles.items():
         open(os.path.join(OUT, 'articles', slug + '.html'), 'w', encoding='utf-8').write(build_article(meta, body))
     entries.sort(key=lambda x: (x[0]['date'], x[0]['slug']), reverse=True)
-    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_index(entries))
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(build_index(entries, articles))
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nDisallow: /\n')
     print(f'Built {len(entries)} updates and {len(articles)} articles')
 
