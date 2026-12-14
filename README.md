@@ -21,7 +21,7 @@ The short overview people see when they open the dropdown.
 
 ## Add a full article
 
-Add `articles/<name>.md` with the same `title`, `date` and `type` lines, then the article in Markdown. Use `## Heading` for headings and `- ` for lists. Wrap a highlighted box in `:::callout` and `:::` lines. Point the entry at it with `article: <name>`.
+Add `articles/<name>.md` with the same `title`, `date` and `type` lines, then the article in Markdown. Use `## Heading` for headings and `- ` for lists. Wrap a section in `:::highlight` and `:::` lines to put it on light pink (like What you can set), or in `:::callout` and `:::` for a light blue box. Point the entry at it with `article: <name>`.
 
 ## Videos and demos in an article
 

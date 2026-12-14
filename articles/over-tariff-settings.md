@@ -20,6 +20,7 @@ You could even set an 'under-tariff' block, if you want to buy particular lines 
 
 These settings, like your default over-tariff block, work for orders placed on e-CASS Web or e-CASS on your PMR.
 
+:::highlight
 ## What you can set
 
 - Change your over-tariff block, or create additional ones for different suppliers, categories, supplier product categories, products or PIP codes
@@ -27,6 +28,7 @@ These settings, like your default over-tariff block, work for orders placed on e
 - 'Always buy over tariff'
 - Apply these settings across a group of pharmacies
 - An 'under-tariff' block, if you want to only buy after clawback price, for example
+:::
 
 ## Try it yourself
 

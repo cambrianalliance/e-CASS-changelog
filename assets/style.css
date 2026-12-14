@@ -95,6 +95,14 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
 .prose .embed.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .prose .embed.demo{background:var(--tint);padding:0}
 
+/* Light pink section inside an article, e.g. What you can set */
+.prose .highlight{max-width:none;margin:30px 0 26px;background:#ffe6f0;border-radius:12px;padding:6px 24px 10px}
+.prose .highlight h2{margin-top:18px}
+.prose .highlight ul{margin-bottom:8px}
+.prose .highlight li{border-color:#f6c5da}
+.prose .highlight li:last-child{border-bottom:0}
+.prose .highlight li::before{background:var(--navy)}
+
 /* Pink box, as on the concessions pages */
 .pink{margin-top:18px;background:var(--pink);color:var(--navy);border-radius:12px;padding:18px 24px;font-size:18px;line-height:1.45;font-weight:500}
 .pink b{font-weight:800}
@@ -128,6 +136,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
   .brand .cam{height:26px}.brand .ecass{height:28px}.brand .div{height:26px}
   .prose{padding:22px 18px 24px;margin-top:20px}
   .pink{padding:16px 18px;font-size:17px}
+  .prose .highlight{padding:4px 16px 8px}
   .prose p:first-child{font-size:18px}
   .prose h2{font-size:21px}
 }

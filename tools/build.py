@@ -84,6 +84,8 @@ def embeds(text):
 
 def md(text):
     text = embeds(text)
+    # ':::highlight ... :::' becomes a light pink section
+    text = re.sub(r':::highlight\n(.*?)\n:::', lambda m: '<div class="highlight" markdown="1">\n\n' + m.group(1) + '\n\n</div>', text, flags=re.S)
     # ':::callout ... :::' becomes a highlighted box
     text = re.sub(r':::callout\n(.*?)\n:::', lambda m: '<div class="callout" markdown="1">\n\n' + m.group(1) + '\n\n</div>', text, flags=re.S)
     return markdown.markdown(text, extensions=['md_in_html', 'sane_lists'])
