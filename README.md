@@ -23,6 +23,17 @@ The short overview people see when they open the dropdown.
 
 Add `articles/<name>.md` with the same `title`, `date` and `type` lines, then the article in Markdown. Use `## Heading` for headings and `- ` for lists. Wrap a highlighted box in `:::callout` and `:::` lines. Point the entry at it with `article: <name>`.
 
+## Videos and demos in an article
+
+Put either on its own line in the article:
+
+```
+:::video https://www.tella.com/video/<id>/view
+:::demo https://app.storylane.io/demo/<id>
+```
+
+The Tella link can be the normal share link; it's turned into an embedded player. Storylane demos get Storylane's own script added automatically.
+
 ## Good to know facts
 
 Optional lines in an article's front matter. Each one you add shows in a "Good to know" box under the article; `who` and `availability` also show in the changelog dropdown. Add them to an entry instead when it has no article.
@@ -30,11 +41,12 @@ Optional lines in an article's front matter. Each one you add shows in a "Good t
 ```
 who: Account admins
 where: Where it is in e-CASS
+where link: https://link-to-that-page-in-e-CASS-Web
 availability: Available now. Get in touch and we'll add it to your e-CASS Web.
 works on: Orders placed on e-CASS Web or e-CASS on your PMR
 applies to: One pharmacy, or across a group of pharmacies
 replaces: What's different from before
-video: https://link-to-the-tella-video
+video: https://www.tella.com/video/<id>/view
 help: Leave out to use "Ask the Helpdesk, or chat to your Business Manager."
 ```
 

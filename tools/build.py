@@ -53,7 +53,30 @@ def read(path):
     return meta, m.group(2).strip()
 
 
+def tella_embed(url):
+    m = re.search(r'tella\.(?:tv|com)/video/([^/?#]+)', url)
+    return f'https://www.tella.com/video/{m.group(1)}/embed' if m else url
+
+
+def embeds(text):
+    """':::video <Tella link>' and ':::demo <Storylane link>' lines become embedded players."""
+    def video(m):
+        return (f'<figure class="embed video"><iframe src="{e(tella_embed(m.group(1)))}" title="Video tip" loading="lazy" '
+                f'allow="fullscreen; picture-in-picture" allowfullscreen></iframe></figure>')
+
+    def demo(m):
+        src = m.group(1) + ('&' if '?' in m.group(1) else '?') + 'embed=inline' if 'embed=' not in m.group(1) else m.group(1)
+        return ('<figure class="embed demo"><div class="sl-embed" style="position:relative;padding-bottom:calc(47.50% + 25px);width:100%;height:0;transform:scale(1)">'
+                f'<iframe loading="lazy" class="sl-demo" src="{e(src)}" name="sl-embed" title="Click-through demo" allow="fullscreen" allowfullscreen '
+                'style="position:absolute;top:0;left:0;width:100%!important;height:100%!important;border:0;border-radius:10px;box-sizing:border-box;"></iframe>'
+                '</div></figure>')
+    text = re.sub(r'^:::video\s+(\S+)\s*$', video, text, flags=re.M)
+    text = re.sub(r'^:::demo\s+(\S+)\s*$', demo, text, flags=re.M)
+    return text
+
+
 def md(text):
+    text = embeds(text)
     # ':::callout ... :::' becomes a highlighted box
     text = re.sub(r':::callout\n(.*?)\n:::', lambda m: '<div class="callout" markdown="1">\n\n' + m.group(1) + '\n\n</div>', text, flags=re.S)
     return markdown.markdown(text, extensions=['md_in_html', 'sane_lists'])
@@ -65,7 +88,12 @@ def facts(meta, keys=None):
         v = meta.get(k)
         if not v or (keys and k not in keys):
             continue
-        val = f'<a href="{e(v)}" target="_top">Watch the video tip</a>' if k == 'video' else e(v)
+        if k == 'video':
+            val = f'<a href="{e(v)}" target="_blank" rel="noopener">Watch the video tip</a>'
+        elif k == 'where' and meta.get('where link'):
+            val = f'{e(v)}<br><a href="{e(meta["where link"])}" target="_blank" rel="noopener">Open it in e-CASS Web</a>'
+        else:
+            val = e(v)
         rows.append(f'<div><dt>{label}</dt><dd>{val}</dd></div>')
     return rows
 
@@ -167,6 +195,7 @@ def build_article(meta, body):
     t = meta['type']
     meta.setdefault('help', DEFAULT_HELP)
     rows = facts(meta)
+    storylane = '\n<script async src="https://js.storylane.io/js/v2/storylane.js"></script>' if ':::demo' in body else ''
     good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Good to know</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
     html_body = f'''<header class="brand"><div class="in">
 <img class="cam" src="../assets/logos/cambrian-blue.png" alt="Cambrian Alliance Group" width="140" height="34">
@@ -178,7 +207,7 @@ def build_article(meta, body):
 <p class="meta"><span class="badge {t}">{TYPES[t][0]}</span><time datetime="{meta['date'].isoformat()}">{long_date(meta['date'])}</time></p>
 <h1>{e(meta['title'])}</h1>
 <div class="prose">{md(body)}</div>
-{good_to_know}
+{good_to_know}{storylane}
 </main>'''
     return page(f"{meta['title']} | e-CASS", html_body, 'article', depth=1)
 

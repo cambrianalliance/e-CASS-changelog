@@ -6,6 +6,7 @@ who: Account admins
 availability: Available now. Get in touch and we'll add it to your e-CASS Web.
 works on: Orders placed on e-CASS Web or e-CASS on your PMR
 applies to: One pharmacy, or across a group of pharmacies
+video: https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/view
 ---
 You can now manage your over-tariff settings directly in e-CASS Web!
 
@@ -18,6 +19,14 @@ It opens up the ability to manage generics differently to brands, increase spend
 You could even set an 'under-tariff' block, if you want to buy particular lines or from suppliers always at a profit.
 
 These settings, like your default over-tariff block, work for orders placed on e-CASS Web or e-CASS on your PMR.
+
+## Watch how it works
+
+:::video https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/view
+
+## Try it yourself
+
+:::demo https://app.storylane.io/demo/qwsp1xosyr4d
 
 ## What you can set
 
