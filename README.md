@@ -32,7 +32,7 @@ who: Account admins
 availability: Available now. Get in touch and we'll add it to your e-CASS Web.
 works on: Orders placed on e-CASS Web or e-CASS on your PMR
 applies to: One pharmacy, or across a group of pharmacies
-where: Settings > Ordering > Over-tariff blocks
+where: Where it is in e-CASS Web
 replaces: What's different from before
 video: https://link-to-the-tella-video
 help: Who to ask
