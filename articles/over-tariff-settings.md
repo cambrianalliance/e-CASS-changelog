@@ -20,14 +20,6 @@ You could even set an 'under-tariff' block, if you want to buy particular lines 
 
 These settings, like your default over-tariff block, work for orders placed on e-CASS Web or e-CASS on your PMR.
 
-## Watch how it works
-
-:::video https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/embed?b=0&title=0&a=1&loop=0&t=0&muted=0&wt=1&o=1
-
-## Try it yourself
-
-:::demo https://app.storylane.io/demo/qwsp1xosyr4d
-
 ## What you can set
 
 - Change your over-tariff block, or create additional ones for different suppliers, categories, supplier product categories, products or PIP codes
@@ -36,3 +28,10 @@ These settings, like your default over-tariff block, work for orders placed on e
 - Apply these settings across a group of pharmacies
 - An 'under-tariff' block, if you want to only buy after clawback price, for example
 
+## Try it yourself
+
+:::demo https://app.storylane.io/demo/qwsp1xosyr4d
+
+## Watch how it works
+
+:::video https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/embed?b=0&title=0&a=1&loop=0&t=0&muted=0&wt=1&o=1
