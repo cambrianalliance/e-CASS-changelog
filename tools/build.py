@@ -65,6 +65,14 @@ def tella_embed(url):
     return f'https://www.tella.com/video/{m.group(1)}/embed' + (m.group(2) or '?' + TELLA_OPTIONS)
 
 
+def phone_source(src):
+    """If articles/<name>-phone.png exists, phones get that tighter crop instead."""
+    base, ext = os.path.splitext(src)
+    if os.path.exists(os.path.join(ROOT, 'articles', base + '-phone' + ext)):
+        return f'<source media="(max-width:640px)" srcset="{e(base)}-phone{ext}">'
+    return ''
+
+
 def embeds(text):
     """':::video <Tella link>' and ':::demo <Storylane link>' lines become embedded players."""
     def video(m):
@@ -77,6 +85,13 @@ def embeds(text):
                 f'<iframe loading="lazy" class="sl-demo" src="{e(src)}" name="sl-embed" title="Click-through demo" allow="fullscreen" allowfullscreen '
                 'style="position:absolute;top:0;left:0;width:100%!important;height:100%!important;border:0;border-radius:10px;box-sizing:border-box;"></iframe>'
                 '</div></figure>')
+    def shot(m):
+        src, cap = m.group(1), (m.group(2) or '').strip()
+        cap_html = f'<figcaption>{e(cap)}</figcaption>' if cap else ''
+        return (f'<figure class="shot"><a href="{e(src)}" target="_blank" rel="noopener" aria-label="Open full size">'
+                f'<picture>{phone_source(src)}<img src="{e(src)}" alt="{e(cap or "Screenshot of e-CASS Web")}" loading="lazy"></picture></a>{cap_html}</figure>')
+    # ':::screenshot images/file.png | Caption' becomes a framed screenshot
+    text = re.sub(r'^:::screenshot\s+(\S+)\s*(?:\|\s*(.+))?$', shot, text, flags=re.M)
     text = re.sub(r'^:::video\s+(\S+)\s*$', video, text, flags=re.M)
     text = re.sub(r'^:::demo\s+(\S+)\s*$', demo, text, flags=re.M)
     return text
@@ -244,6 +259,8 @@ def main():
                     sys.exit(f'entries/{f}: links to article "{meta["article"]}", but articles/{meta["article"]}.md does not exist')
                 articles[meta['article']][0]['entry'] = meta['slug']  # the article's back link opens this entry
             entries.append((meta, body))
+    if os.path.isdir(os.path.join(ROOT, 'articles', 'images')):
+        shutil.copytree(os.path.join(ROOT, 'articles', 'images'), os.path.join(OUT, 'articles', 'images'))
     for slug, (meta, body) in articles.items():
         open(os.path.join(OUT, 'articles', slug + '.html'), 'w', encoding='utf-8').write(build_article(meta, body))
     entries.sort(key=lambda x: (x[0]['date'], x[0]['slug']), reverse=True)

@@ -34,6 +34,16 @@ Put either on its own line in the article:
 
 The Tella link can be the normal share link; it's turned into an embedded player. Storylane demos get Storylane's own script added automatically.
 
+## Screenshots
+
+Save the image in `articles/images/`, then add a line in the article:
+
+```
+:::screenshot images/my-screenshot.png | Short caption
+```
+
+It's framed on light blue with the caption underneath, and opens full size when tapped. Add a tighter crop named `my-screenshot-phone.png` and phones get that one instead, so the text stays readable. For numbered steps, see "How to set it up" in `articles/over-tariff-settings.md`.
+
 ## Info box
 
 Optional lines in an article's front matter. Each one you add shows in the "Info" box, placed wherever you put a `:::info` line in the article (or at the end if there isn't one); `who` and `availability` also show in the changelog dropdown. Add them to an entry instead when it has no article.

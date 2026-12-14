@@ -5,6 +5,8 @@ type: feature
 who: Account admins
 availability: Available now. Get in touch and we'll add it to your e-CASS Web.
 works on: Orders placed on e-CASS Web or e-CASS on your PMR
+where: Settings > Buy Over Tariff Settings
+where link: https://ecassweb.co.uk/BuyOverTariffSettings
 applies to: One pharmacy, or across a group of pharmacies
 video: https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/view
 ---
@@ -29,6 +31,32 @@ These settings, like your default over-tariff block, work for orders placed on e
 - Apply these settings across a group of pharmacies
 - An 'under-tariff' block, if you want to only buy after clawback price, for example
 :::
+
+## How to set it up
+
+<ol class="steps" markdown="1">
+<li markdown="1">
+
+Go to Buy Over Tariff Settings and choose Create new settings.
+
+:::screenshot images/over-tariff-1-settings-page.png | Your current settings are listed here, starting with your default block for all products.
+
+</li>
+<li markdown="1">
+
+Choose a supplier, then a setting type. Product Type lets you manage generics differently to brands.
+
+:::screenshot images/over-tariff-2-product-type.png | Product Type, with Generic chosen.
+
+</li>
+<li markdown="1">
+
+Or pick Supplier Product Category to set a block for one of a supplier's categories.
+
+:::screenshot images/over-tariff-3-supplier-category.png | Supplier Product Category, with one of the supplier's categories chosen.
+
+</li>
+</ol>
 
 :::info
 
