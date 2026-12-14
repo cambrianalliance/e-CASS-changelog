@@ -39,8 +39,7 @@ These settings, like your default over-tariff block, work for orders placed on e
 
 Go to Buy Over Tariff Settings and choose Create new settings.
 
-:::screenshot images/over-tariff-1-settings-page.png | Your current settings are listed here, starting with your default block for all products.
-
+:::screenshot images/over-tariff-1-settings-page.png | Any current settings you have will be listed here, unless set up by us.
 </li>
 <li markdown="1">
 
