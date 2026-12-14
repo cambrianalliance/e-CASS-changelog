@@ -23,6 +23,22 @@ svg.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width
 h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 .sub{margin:0;font-size:18px;line-height:1.4;font-weight:700}
 
+/* Blue band: the accent that opens each page */
+.band{background:var(--blue);color:#fff}
+.band .wrap{padding-top:30px;padding-bottom:30px}
+.band h1{color:#fff}
+.band .sub{font-size:19px}
+.band .filters{margin-bottom:0}
+.band .filters button{box-shadow:none}
+.band .filters button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.band .filters button:focus-visible{outline-color:#fff}
+.band .back{color:#fff;font-size:19px}
+.band .back:hover{color:#fff;text-decoration:underline}
+.band .meta{font-size:19px}
+.band .meta .badge{background:#fff;color:var(--navy);font-size:15px;padding:6px 9px}
+.band :focus-visible{outline-color:#fff}
+main.wrap>.group:first-of-type .month,main.wrap>.prose:first-child{margin-top:8px}
+
 /* Type badges: one colour per job, as in the concessions NEW badge */
 .badge{display:inline-flex;align-items:center;font-size:13px;line-height:1;font-weight:800;letter-spacing:.01em;padding:5px 8px;border-radius:5px;white-space:nowrap}
 .badge.feature{background:var(--blue);color:#fff}
@@ -69,7 +85,8 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
 .brand img{display:block;width:auto}
 .brand .cam{height:34px}.brand .ecass{height:36px}
 .brand .div{width:1.5px;height:34px;background:#cfdde8}
-.article .wrap{max-width:860px;padding-top:24px}
+.article .wrap{max-width:860px}
+.article .band .wrap{padding-top:22px}
 .back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--navy);text-decoration:none;padding:6px 0}
 .back:hover{color:var(--blue-ink)}
 .back svg{font-size:16px}
@@ -96,11 +113,11 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
 .prose .embed.demo{background:var(--tint);padding:0}
 
 /* Good to know: the appendix under an article, like the key under the A–Z lists */
-.facts{margin-top:18px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 34px 22px}
+.facts{margin-top:18px;background:var(--tint);border:1px solid #bfe0f2;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 34px 22px}
 .facts h2{margin:0 0 10px;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
 .facts dl{margin:0}
 /* The dropdown's facts use exactly the same rows as Good to know */
-.facts dl>div,.facts-mini div{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;padding:13px 0;border-top:1px solid var(--line)}
+.facts dl>div,.facts-mini div{display:grid;grid-template-columns:190px 1fr;gap:4px 24px;padding:13px 0;border-top:1px solid #c6e2f2}
 .facts dt,.facts-mini dt{font-weight:800}
 .facts dd,.facts-mini dd{margin:0;max-width:60ch}
 .facts-mini{margin:6px 0 18px;max-width:68ch;background:var(--tint);border-radius:10px;padding:2px 18px}
@@ -114,6 +131,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
   .facts-mini{padding:2px 14px}
   .facts h2{font-size:20px}
   .wrap{padding:24px 14px 36px}
+  .band .wrap{padding-top:22px;padding-bottom:24px}
   .entry{grid-template-columns:1fr}
   .entry time{padding:16px 16px 0;font-size:14px}
   .entry summary{padding:8px 16px 16px}

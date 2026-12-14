@@ -163,10 +163,12 @@ def build_index(entries, articles):
 </details>
 </article>''')
         out.append(f'<section class="group"><h2 class="month">{MONTHS[mth-1]} {y}</h2><div class="panel">' + '\n'.join(rows) + '</div></section>')
-    body = f'''<main class="wrap">
+    body = f'''<header class="band"><div class="wrap">
 <h1>e-CASS changelog</h1>
 <p class="sub">New features, improvements and announcements in e-CASS.</p>
 <div class="filters" role="group" aria-label="Show">{''.join(tabs)}</div>
+</div></header>
+<main class="wrap">
 {''.join(out)}
 <p class="empty" role="status"></p>
 </main>
@@ -210,10 +212,12 @@ def build_article(meta, body):
 <span class="div" aria-hidden="true"></span>
 <img class="ecass" src="../assets/logos/ecass-blue.png" alt="e-CASS" width="102" height="36">
 </div></header>
-<main class="wrap">
+<div class="band"><div class="wrap">
 <a class="back" href="../index.html{'#' + e(meta['entry']) if meta.get('entry') else ''}">{BACK} All updates</a>
 <p class="meta"><span class="badge {t}">{TYPES[t][0]}</span><time datetime="{meta['date'].isoformat()}">{long_date(meta['date'])}</time></p>
 <h1>{e(meta['title'])}</h1>
+</div></div>
+<main class="wrap">
 <div class="prose">{md(body)}</div>
 {good_to_know}{storylane}
 </main>'''
