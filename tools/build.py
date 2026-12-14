@@ -53,16 +53,21 @@ def read(path):
     return meta, m.group(2).strip()
 
 
+TELLA_OPTIONS = 'b=0&title=0&a=1&loop=0&t=0&muted=0&wt=1&o=1'  # from Tella's embed code
+
+
 def tella_embed(url):
-    m = re.search(r'tella\.(?:tv|com)/video/([^/?#]+)', url)
-    return f'https://www.tella.com/video/{m.group(1)}/embed' if m else url
+    m = re.search(r'tella\.(?:tv|com)/video/([^/?#]+)(?:/\w+)?(\?[^#\s]*)?', url)
+    if not m:
+        return url
+    return f'https://www.tella.com/video/{m.group(1)}/embed' + (m.group(2) or '?' + TELLA_OPTIONS)
 
 
 def embeds(text):
     """':::video <Tella link>' and ':::demo <Storylane link>' lines become embedded players."""
     def video(m):
         return (f'<figure class="embed video"><iframe src="{e(tella_embed(m.group(1)))}" title="Video tip" loading="lazy" '
-                f'allow="fullscreen; picture-in-picture" allowfullscreen></iframe></figure>')
+                f'allow="autoplay; fullscreen" allowfullscreen allowtransparency></iframe></figure>')
 
     def demo(m):
         src = m.group(1) + ('&' if '?' in m.group(1) else '?') + 'embed=inline' if 'embed=' not in m.group(1) else m.group(1)

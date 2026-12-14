@@ -22,7 +22,7 @@ These settings, like your default over-tariff block, work for orders placed on e
 
 ## Watch how it works
 
-:::video https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/view
+:::video https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/embed?b=0&title=0&a=1&loop=0&t=0&muted=0&wt=1&o=1
 
 ## Try it yourself
 
