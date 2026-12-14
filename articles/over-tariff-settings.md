@@ -56,6 +56,13 @@ Or pick Supplier Product Category to set a block for one of a supplier's categor
 :::screenshot images/over-tariff-3-supplier-category.png | Supplier Product Category, with one of the supplier's categories chosen.
 
 </li>
+<li markdown="1">
+
+Set your block as a percentage or a £ cap over tariff, then choose Complete.
+
+:::screenshot images/over-tariff-4-cap.png | Set a percentage or a £ cap. You can also tick Always Buy Over Tariff, or Apply To Group to use the setting across your group of pharmacies.
+
+</li>
 </ol>
 
 :::info
