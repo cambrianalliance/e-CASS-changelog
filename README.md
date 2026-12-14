@@ -47,7 +47,7 @@ works on: Orders placed on e-CASS Web or e-CASS on your PMR
 applies to: One pharmacy, or across a group of pharmacies
 replaces: What's different from before
 video: https://www.tella.com/video/<id>/view
-help: Leave out to use "Ask the Helpdesk, or chat to your Business Manager."
+help: Leave out to use "Ask the Helpdesk, or chat to your Business Manager." (shown in the pink box at the end)
 ```
 
 ## Files

@@ -22,7 +22,6 @@ FACTS = [
     ('applies to', 'Applies to'),
     ('replaces', 'What changes'),
     ('video', 'Video tip'),
-    ('help', 'Need a hand?'),
 ]
 DEFAULT_HELP = 'Ask the Helpdesk, or chat to your Business Manager.'
 SHORT_FACTS = ('who', 'availability')  # shown in the changelog dropdown
@@ -163,12 +162,10 @@ def build_index(entries, articles):
 </details>
 </article>''')
         out.append(f'<section class="group"><h2 class="month">{MONTHS[mth-1]} {y}</h2><div class="panel">' + '\n'.join(rows) + '</div></section>')
-    body = f'''<header class="band"><div class="wrap">
+    body = f'''<main class="wrap">
 <h1>e-CASS changelog</h1>
 <p class="sub">New features, improvements and announcements in e-CASS.</p>
 <div class="filters" role="group" aria-label="Show">{''.join(tabs)}</div>
-</div></header>
-<main class="wrap">
 {''.join(out)}
 <p class="empty" role="status"></p>
 </main>
@@ -203,8 +200,8 @@ def build_index(entries, articles):
 
 def build_article(meta, body):
     t = meta['type']
-    meta.setdefault('help', DEFAULT_HELP)
     rows = facts(meta)
+    pink = f'<p class="pink"><b>Need a hand?</b> {e(meta.get("help") or DEFAULT_HELP)}</p>'
     storylane = '\n<script async src="https://js.storylane.io/js/v2/storylane.js"></script>' if ':::demo' in body else ''
     good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Good to know</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
     html_body = f'''<header class="brand"><div class="in">
@@ -212,14 +209,13 @@ def build_article(meta, body):
 <span class="div" aria-hidden="true"></span>
 <img class="ecass" src="../assets/logos/ecass-blue.png" alt="e-CASS" width="102" height="36">
 </div></header>
-<div class="band"><div class="wrap">
+<main class="wrap">
 <a class="back" href="../index.html{'#' + e(meta['entry']) if meta.get('entry') else ''}">{BACK} All updates</a>
 <p class="meta"><span class="badge {t}">{TYPES[t][0]}</span><time datetime="{meta['date'].isoformat()}">{long_date(meta['date'])}</time></p>
 <h1>{e(meta['title'])}</h1>
-</div></div>
-<main class="wrap">
 <div class="prose">{md(body)}</div>
-{good_to_know}{storylane}
+{good_to_know}
+{pink}{storylane}
 </main>'''
     return page(f"{meta['title']} | e-CASS", html_body, 'article', depth=1)
 
