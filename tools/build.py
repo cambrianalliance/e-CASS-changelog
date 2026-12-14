@@ -31,6 +31,9 @@ CHEV_DOWN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 
 ARROW = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 BACK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'
 e = html.escape
+# Changes whenever style.css changes, so browsers fetch the new styles straight away
+import hashlib
+CSS_VERSION = hashlib.sha1(open(os.path.join(ROOT, 'assets', 'style.css'), 'rb').read()).hexdigest()[:8]
 
 
 def read(path):
@@ -122,7 +125,7 @@ def page(title, body, cls='', depth=0):
 <meta name="robots" content="noindex, nofollow">
 <title>{e(title)}</title>
 <link rel="preload" href="{up}assets/fonts/Inter-ExtraBold.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={CSS_VERSION}">
 </head>
 <body class="{cls}">
 {body}
