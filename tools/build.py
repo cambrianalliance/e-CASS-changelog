@@ -205,7 +205,10 @@ def build_article(meta, body):
     rows = facts(meta)
     pink = f'<p class="pink"><b>Need a hand?</b> {e(meta.get("help") or DEFAULT_HELP)}</p>'
     storylane = '\n<script async src="https://js.storylane.io/js/v2/storylane.js"></script>' if ':::demo' in body else ''
-    good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Good to know</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
+    good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Info</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
+    # ':::info' on its own line places the Info box there; otherwise it goes after the article
+    placed = bool(re.search(r'^:::info\s*$', body, flags=re.M))
+    body_html = md(re.sub(r'^:::info\s*$', '<!--INFO-->', body, flags=re.M)).replace('<!--INFO-->', good_to_know)
     html_body = f'''<header class="brand"><div class="in">
 <img class="cam" src="../assets/logos/cambrian-blue.png" alt="Cambrian Alliance Group" width="140" height="34">
 <span class="div" aria-hidden="true"></span>
@@ -215,8 +218,8 @@ def build_article(meta, body):
 <a class="back" href="../index.html{'#' + e(meta['entry']) if meta.get('entry') else ''}">{BACK} All updates</a>
 <p class="meta"><span class="badge {t}">{TYPES[t][0]}</span><time datetime="{meta['date'].isoformat()}">{long_date(meta['date'])}</time></p>
 <h1>{e(meta['title'])}</h1>
-<div class="prose">{md(body)}</div>
-{good_to_know}
+<div class="prose">{body_html}</div>
+{'' if placed else good_to_know}
 {pink}{storylane}
 </main>'''
     return page(f"{meta['title']} | e-CASS", html_body, 'article', depth=1)

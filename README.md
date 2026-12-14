@@ -34,9 +34,9 @@ Put either on its own line in the article:
 
 The Tella link can be the normal share link; it's turned into an embedded player. Storylane demos get Storylane's own script added automatically.
 
-## Good to know facts
+## Info box
 
-Optional lines in an article's front matter. Each one you add shows in a "Good to know" box under the article; `who` and `availability` also show in the changelog dropdown. Add them to an entry instead when it has no article.
+Optional lines in an article's front matter. Each one you add shows in the "Info" box, placed wherever you put a `:::info` line in the article (or at the end if there isn't one); `who` and `availability` also show in the changelog dropdown. Add them to an entry instead when it has no article.
 
 ```
 who: Account admins

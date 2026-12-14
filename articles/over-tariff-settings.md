@@ -30,6 +30,8 @@ These settings, like your default over-tariff block, work for orders placed on e
 - An 'under-tariff' block, if you want to only buy after clawback price, for example
 :::
 
+:::info
+
 ## Try it yourself
 
 :::demo https://app.storylane.io/demo/qwsp1xosyr4d

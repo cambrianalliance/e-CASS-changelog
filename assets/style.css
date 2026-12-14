@@ -108,6 +108,8 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
 .pink b{font-weight:800}
 
 /* Good to know: the appendix under an article, like the key under the A–Z lists */
+.prose .facts{max-width:none;margin:0 0 26px;padding:18px 24px 10px;box-shadow:none;border-radius:12px}
+.prose .facts dl>div:last-child{padding-bottom:6px}
 .facts{margin-top:18px;background:var(--tint);border:1px solid #bfe0f2;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 34px 22px}
 .facts h2{margin:0 0 10px;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.015em}
 .facts dl{margin:0}
@@ -137,6 +139,7 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
   .prose{padding:22px 18px 24px;margin-top:20px}
   .pink{padding:16px 18px;font-size:17px}
   .prose .highlight{padding:4px 16px 8px}
+  .prose .facts{padding:14px 16px 8px}
   .prose p:first-child{font-size:18px}
   .prose h2{font-size:21px}
 }
