@@ -29,13 +29,13 @@ Optional lines in an article's front matter. Each one you add shows in a "Good t
 
 ```
 who: Account admins
+where: Where it is in e-CASS
 availability: Available now. Get in touch and we'll add it to your e-CASS Web.
 works on: Orders placed on e-CASS Web or e-CASS on your PMR
 applies to: One pharmacy, or across a group of pharmacies
-where: Where it is in e-CASS Web
 replaces: What's different from before
 video: https://link-to-the-tella-video
-help: Who to ask
+help: Leave out to use "Ask the Helpdesk, or chat to your Business Manager."
 ```
 
 ## Files

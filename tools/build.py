@@ -16,14 +16,15 @@ TYPES = {  # value in front matter: (badge label, tab label)
 # Optional "Good to know" facts, in display order: front matter key -> label
 FACTS = [
     ('who', 'Who can use it'),
+    ('where', 'Where to find it'),
     ('availability', 'Availability'),
     ('works on', 'Works on'),
     ('applies to', 'Applies to'),
-    ('where', 'Where to find it'),
     ('replaces', 'What changes'),
-    ('video', 'How-to video'),
+    ('video', 'Video tip'),
     ('help', 'Need a hand?'),
 ]
+DEFAULT_HELP = 'Ask the Helpdesk, or chat to your Business Manager.'
 SHORT_FACTS = ('who', 'availability')  # shown in the changelog dropdown
 MONTHS = 'January February March April May June July August September October November December'.split()
 CHEV_DOWN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
@@ -64,7 +65,7 @@ def facts(meta, keys=None):
         v = meta.get(k)
         if not v or (keys and k not in keys):
             continue
-        val = f'<a href="{e(v)}" target="_top">Watch the video</a>' if k == 'video' else e(v)
+        val = f'<a href="{e(v)}" target="_top">Watch the video tip</a>' if k == 'video' else e(v)
         rows.append(f'<div><dt>{label}</dt><dd>{val}</dd></div>')
     return rows
 
@@ -164,6 +165,7 @@ def build_index(entries, articles):
 
 def build_article(meta, body):
     t = meta['type']
+    meta.setdefault('help', DEFAULT_HELP)
     rows = facts(meta)
     good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Good to know</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
     html_body = f'''<header class="brand"><div class="in">
