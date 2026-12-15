@@ -44,6 +44,8 @@ Go to Buy Over Tariff Settings and choose Create new settings.
 
 Choose all suppliers, or pick one.
 
+:::screenshot images/over-tariff-2-suppliers.png | Choose All Suppliers, or pick one from the list.
+
 </li>
 <li markdown="1">
 
