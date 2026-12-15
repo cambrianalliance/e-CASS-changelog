@@ -262,11 +262,15 @@ def main():
     for f in sorted(os.listdir(os.path.join(ROOT, 'articles'))):
         if f.endswith('.md'):
             meta, body = read(os.path.join(ROOT, 'articles', f))
+            if meta.get('hidden', '').lower() in ('yes', 'true'):
+                continue  # kept as a record, never published
             articles[meta['slug']] = (meta, body)
     entries = []
     for f in sorted(os.listdir(os.path.join(ROOT, 'entries'))):
         if f.endswith('.md'):
             meta, body = read(os.path.join(ROOT, 'entries', f))
+            if meta.get('hidden', '').lower() in ('yes', 'true'):
+                continue  # kept as a record, never published
             if meta.get('article'):
                 if meta['article'] not in articles:
                     sys.exit(f'entries/{f}: links to article "{meta["article"]}", but articles/{meta["article"]}.md does not exist')

@@ -18,6 +18,7 @@ The short overview people see when they open the dropdown.
 
 - `type` is `feature`, `improvement` or `announcement`.
 - `article` is optional. Leave it out when the overview says everything.
+- `hidden: yes` keeps an update (or an article) in the repo as a record but never publishes it. Remove the line, or change it to `no`, to publish.
 
 ## Add a full article
 
