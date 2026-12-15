@@ -102,6 +102,9 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
 .prose ol.steps>li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center}
 .prose ol.steps>li>p:first-child{font-size:17px;font-weight:700;line-height:1.45;margin:4px 0 10px}
 
+/* Storylane popup button under a demo */
+.prose .demo-enlarge{margin:-10px 0 26px}
+
 /* Embedded Tella video tips and Storylane demos */
 .prose .embed{max-width:none;margin:8px 0 26px;border-radius:12px;overflow:hidden;background:var(--navy);box-shadow:0 2px 10px rgba(30,57,88,.14)}
 .prose .embed.video iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
