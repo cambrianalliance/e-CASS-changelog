@@ -236,7 +236,18 @@ def build_article(meta, body):
 <div class="prose">{body_html}</div>
 {'' if placed else good_to_know}
 {pink}{storylane}
-</main>'''
+</main>
+<script>
+(function(){{
+  // Inside an iframe on the e-CASS Web site: drop the logo bar (the site already has it)
+  // and tell the parent page how tall to make the frame.
+  var framed=false;try{{framed=window.self!==window.top}}catch(e){{framed=true}}
+  if(!framed)return;
+  document.documentElement.classList.add('framed');
+  function size(){{try{{parent.postMessage({{ecassChangelogHeight:document.documentElement.scrollHeight}},'*')}}catch(e){{}}}}
+  window.addEventListener('load',size);window.addEventListener('resize',size);setTimeout(size,1500);
+}})();
+</script>'''
     return page(f"{meta['title']} | e-CASS", html_body, 'article', depth=1)
 
 

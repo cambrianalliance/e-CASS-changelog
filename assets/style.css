@@ -64,6 +64,8 @@ h1{margin:0 0 10px;font-size:clamp(30px,4.4vw,42px);line-height:1.08;font-weight
 .empty{display:none;margin:24px 0 0;padding:22px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);font-weight:600}
 
 /* Full article */
+.framed .brand{display:none}
+.framed body.article .wrap{padding-top:16px}
 .brand{background:#fff;border-bottom:1px solid #dde6ee}
 .brand .in{max-width:860px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:18px}
 .brand img{display:block;width:auto}
