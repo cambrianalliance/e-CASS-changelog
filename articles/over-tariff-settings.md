@@ -26,7 +26,7 @@ These settings, like your default over-tariff block, work for orders placed on e
 
 - Change your over-tariff block, or create additional ones for different suppliers, categories, supplier product categories, products or PIP codes
 - Blocks to a % or a £ value
-- 'Always buy over tariff'
+- Ask e-CASS to 'always buy over tariff'
 - Apply these settings across a group of pharmacies
 - An 'under-tariff' block, if you want to only buy after clawback price, for example
 :::
@@ -42,9 +42,14 @@ Go to Buy Over Tariff Settings and choose Create new settings.
 </li>
 <li markdown="1">
 
-Choose a supplier, then a setting type. Product Type lets you manage generics differently to brands.
+Choose all suppliers, or pick one.
 
-:::screenshot images/over-tariff-2-product-type.png | Product Type, with Generic chosen.
+</li>
+<li markdown="1">
+
+Once you've chosen a supplier/s, choose what you want to apply this block to.
+
+:::screenshot images/over-tariff-2-product-type.png | Here we've selected to set a block for generics.
 
 </li>
 <li markdown="1">
