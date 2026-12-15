@@ -32,7 +32,7 @@ These settings, like your default over-tariff block, work for orders placed on e
 - An 'under-tariff' block, if you want to only buy after clawback price, for example
 :::
 
-## How to set it up
+## How to use it
 
 <ol class="steps" markdown="1">
 <li markdown="1">
