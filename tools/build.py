@@ -17,7 +17,7 @@ TYPES = {  # value in front matter: (badge label, tab label)
 FACTS = [
     ('who', 'Who can use it'),
     ('where', 'Where to find it'),
-    ('availability', 'Availability'),
+    ('availability', 'Availability & setup'),
     ('works on', 'Works on'),
     ('applies to', 'Applies to'),
     ('replaces', 'What changes'),
@@ -118,7 +118,7 @@ def facts(meta, keys=None):
             val = f'{e(v)}<br><a href="{e(meta["where link"])}" target="_blank" rel="noopener">Open it in e-CASS Web</a>'
         else:
             val = e(v)
-        rows.append(f'<div><dt>{label}</dt><dd>{val}</dd></div>')
+        rows.append(f'<div><dt>{e(label)}</dt><dd>{val}</dd></div>')
     return rows
 
 
@@ -220,7 +220,7 @@ def build_article(meta, body):
     rows = facts(meta)
     pink = f'<p class="pink"><b>Need a hand?</b> {e(meta.get("help") or DEFAULT_HELP)}</p>'
     storylane = '\n<script async src="https://js.storylane.io/js/v2/storylane.js"></script>' if ':::demo' in body else ''
-    good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">Availability &amp; setup</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
+    good_to_know = f'<section class="facts" aria-labelledby="gtk"><h2 id="gtk">More information</h2><dl>{"".join(rows)}</dl></section>' if rows else ''
     # ':::info' on its own line places the Info box there; otherwise it goes after the article
     placed = bool(re.search(r'^:::info\s*$', body, flags=re.M))
     body_html = md(re.sub(r'^:::info\s*$', '<!--INFO-->', body, flags=re.M)).replace('<!--INFO-->', good_to_know)
