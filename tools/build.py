@@ -217,6 +217,8 @@ def build_index(entries, articles):
 
 def build_article(meta, body):
     t = meta['type']
+    if re.search(r'^:::video\s', body, flags=re.M):
+        meta = {k: v for k, v in meta.items() if k != 'video'}  # the video is already on the page
     rows = facts(meta)
     pink = f'<p class="pink"><b>Need a hand?</b> {e(meta.get("help") or DEFAULT_HELP)}</p>'
     storylane = '\n<script async src="https://js.storylane.io/js/v2/storylane.js"></script>' if ':::demo' in body else ''

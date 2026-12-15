@@ -8,7 +8,6 @@ works on: Orders placed on e-CASS Web or e-CASS on your PMR
 where: Settings > Buy Over Tariff Settings
 where link: https://ecassweb.co.uk/BuyOverTariffSettings
 applies to: One pharmacy, or across a group of pharmacies
-video: https://www.tella.com/video/vid_cmvrxx4zq00jn02rn1mnteqg9/view
 ---
 You can now manage your over-tariff settings directly in e-CASS Web!
 

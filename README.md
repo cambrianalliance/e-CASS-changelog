@@ -56,7 +56,7 @@ availability: Available now. Get in touch and we'll add it to your e-CASS Web.
 works on: Orders placed on e-CASS Web or e-CASS on your PMR
 applies to: One pharmacy, or across a group of pharmacies
 replaces: What's different from before
-video: https://www.tella.com/video/<id>/view
+video: https://www.tella.com/video/<id>/view   (only when the article has no :::video player)
 help: Leave out to use "Ask the Helpdesk, or chat to your Business Manager." (shown in the pink box at the end)
 ```
 
