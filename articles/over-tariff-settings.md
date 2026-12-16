@@ -1,5 +1,5 @@
 ---
-title: Manage your over-tariff settings directly in e-CASS Web
+title: Create new custom over-tariff blocks in e-CASS Web
 date: 2026-12-14
 type: feature
 who: Account admins
