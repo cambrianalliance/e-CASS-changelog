@@ -9,7 +9,7 @@ where: Settings > Buy Over Tariff Settings
 where link: https://ecassweb.co.uk/BuyOverTariffSettings
 applies to: One pharmacy, or across a group of pharmacies
 ---
-You can now manage your over-tariff settings directly in e-CASS Web!
+You can now create new custom over-tariff blocks in e-CASS Web!
 
 A much requested update was to allow you to set a threshold over tariff to a £ value, as well as a %.
 
