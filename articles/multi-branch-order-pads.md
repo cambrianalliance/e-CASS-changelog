@@ -46,7 +46,7 @@ Choose your suppliers. Send cascade orders for every branch, choose a different 
 
 See the live pricing & most recent stock availability.
 
-:::screenshot images/multi-branch-2-suppliers.png | Each supplier shows its price and how long is left to order.
+:::screenshot images/multi-branch-2-suppliers.png | You can see live pricing & the most recent stock availability (green=was in stock)
 
 </li>
 <li markdown="1">
