@@ -1,5 +1,5 @@
 ---
-title: Send items to any order pad at any branch with Multi-Branch Ordering
+title: Send items to order pads at any branch with Multi-Branch Ordering
 date: 2026-12-21
 type: improvement
 article: multi-branch-order-pads

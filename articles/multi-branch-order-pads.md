@@ -1,5 +1,5 @@
 ---
-title: Send items to any order pad at any branch with Multi-Branch Ordering
+title: Send items to order pads at any branch with Multi-Branch Ordering
 date: 2026-12-21
 type: improvement
 who: Account admins
@@ -28,7 +28,6 @@ To check your orders, look at your order tracker. You can track any orders sent 
 - See/copy each branch's monthly usage
 - Send the item to the order pad at each branch, or to some or all of a branch's order pads
 - Create purchase orders, so orders between branches are tracked
-- Place cascade orders, or choose specific suppliers at each branch
 :::
 
 ## How to use it
@@ -45,6 +44,8 @@ Go to Multi-Branch Ordering and search for a product.
 
 Choose your suppliers. Send cascade orders for every branch, choose a different supplier for each, or pick one and use Copy All Suppliers to copy it to every branch.
 
+See the live pricing & most recent stock availability.
+
 :::screenshot images/multi-branch-2-suppliers.png | Each supplier shows its price and how long is left to order.
 
 </li>
@@ -57,7 +58,7 @@ Set your quantities. You can see each branch's monthly usage and order that amou
 </li>
 <li markdown="1">
 
-Tick Order pad for each branch you want to send it to. If you have more than one order pad on e-CASS, such as a bulk or supplier-specific order pad, you can send the amount to all or some of them for ordering later.
+Tick order pad for each branch you want to send it to. If you have more than one order pad on e-CASS, such as a bulk or supplier-specific order pad, you can send the amount to all or some of them for ordering later.
 
 :::screenshot images/multi-branch-4-order-pads.png | Here, one branch is sending to its Bulk, Main and Sigma order pads.
 
