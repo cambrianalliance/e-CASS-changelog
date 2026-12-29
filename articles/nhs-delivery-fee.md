@@ -1,22 +1,22 @@
 ---
-title: See when an appliance earns an extra NHS fee
-date: 2026-12-29
-type: feature
+title: See the extra NHS fee on appliances as you order
+date: 2026-12-24
+type: improvement
 hidden: yes
-who: All users
+who: All users at pharmacies
 availability: Available now. There's nothing to switch on.
 works on: e-CASS Web
-where: Product information & pricing, and your OrderPad
+where: Product information & pricing, and your order pad
 applies to: England & Wales and Scotland tariffs, matched to your pharmacy
 replaces: Qualifying appliances now show a green fee tag. Nothing else changes.
 ---
-You can now see straight away when an appliance earns an extra NHS fee.
+You can now see the extra NHS home delivery fee on appliances, right when you search for them.
 
-Some appliances come with an additional NHS payment on top of your standard dispensing fee. Until now, you'd have to check the Drug Tariff to know which ones.
+Some appliances earn an extra NHS payment on top of your standard dispensing fee. It makes a real difference to what an item is worth to you, but it isn't shown in the price.
 
-e-CASS now shows a green tag on any qualifying appliance, with the amount you'll get. It's matched to your pharmacy, so you see the England & Wales fees or the Scotland stoma fee, whichever applies to you.
+Now, when an appliance qualifies, e-CASS shows a green tag with the amount. So you have the full picture at the point you buy.
 
-Click the tag for the details: which part of the Drug Tariff it's in, the fee, and how it's paid.
+It's matched to your pharmacy, so you see the England & Wales fees or the Scotland stoma fee, whichever applies to you. Click the tag for the details: which part of the Drug Tariff it's in, the fee, and how it's paid.
 
 The fees update automatically from the latest NHSBSA and NHS Scotland files, checked every day.
 
@@ -46,12 +46,12 @@ Search for an appliance. If it qualifies, you'll see the green fee tag next to t
 </li>
 <li markdown="1">
 
-On your OrderPad, the same tag shows under the After Clawback price for any qualifying line.
+On your order pad, the same tag shows under the After Clawback price for any qualifying line.
 
 </li>
 <li markdown="1">
 
-Click the tag on either screen to see the details.
+Click the tag on either screen to see the full claim details.
 
 :::screenshot images/nhs-fee-3-details.png | The details show the Drug Tariff part, the fee and how it's paid.
 
