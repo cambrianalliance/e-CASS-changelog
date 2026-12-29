@@ -6,7 +6,7 @@ hidden: yes
 who: All users at pharmacies
 availability: Available now. There's nothing to switch on.
 works on: e-CASS Web
-where: Product information & pricing, and your order pad
+where: Product information & pricing, when you search for an appliance
 applies to: England & Wales and Scotland tariffs, matched to your pharmacy
 replaces: Qualifying appliances now show a green fee tag. Nothing else changes.
 ---
@@ -46,12 +46,7 @@ Search for an appliance. If it qualifies, you'll see the green fee tag next to t
 </li>
 <li markdown="1">
 
-On your order pad, the same tag shows under the After Clawback price for any qualifying line.
-
-</li>
-<li markdown="1">
-
-Click the tag on either screen to see the full claim details.
+Click the tag to see the full claim details.
 
 :::screenshot images/nhs-fee-3-details.png | The details show the Drug Tariff part, the fee and how it's paid.
 
