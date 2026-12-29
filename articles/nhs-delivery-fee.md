@@ -2,7 +2,6 @@
 title: See the extra NHS fee on appliances as you order
 date: 2026-12-24
 type: improvement
-hidden: yes
 who: All users at pharmacies
 availability: Available now. There's nothing to switch on.
 works on: e-CASS Web
@@ -21,7 +20,7 @@ It's matched to your pharmacy, so you see the England & Wales fees or the Scotla
 The fees update automatically from the latest NHSBSA and NHS Scotland files, checked every day.
 
 :::highlight
-## What you'll see
+## The payments you can see
 
 - **+£3.40 NHS Fee Eligible** on qualifying Part IXA appliances, and all of Part IXB and IXC (England & Wales)
 - **+£9.30 NHS Fee Eligible** on catheter kits and intermittent self-catheters, the Bulky Items in Part IXA (England & Wales)
@@ -30,7 +29,7 @@ The fees update automatically from the latest NHSBSA and NHS Scotland files, che
 
 ## How it's paid
 
-**England & Wales:** it's paid automatically by the NHSBSA. You don't need to endorse anything.
+**England & Wales:** it's paid automatically by the NHSBSA, you don't need to endorse anything.
 
 **Scotland:** if you're an approved provider, endorse the prescription DEL and claim it on your monthly electronic Stoma Appliance Claim Form.
 
@@ -39,7 +38,7 @@ The fees update automatically from the latest NHSBSA and NHS Scotland files, che
 <ol class="steps" markdown="1">
 <li markdown="1">
 
-Search for an appliance. If it qualifies, you'll see the green fee tag next to the price history button.
+Search for an appliance. If it qualifies, you'll see the green fee tag in the info section at the top.
 
 :::screenshot images/nhs-fee-1-product.png | This catheter earns an extra £9.30 per prescription.
 
