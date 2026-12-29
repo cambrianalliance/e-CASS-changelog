@@ -1,5 +1,5 @@
 ---
-title: See the extra NHS fee on appliances as you order
+title: See the extra NHS Home Delivery fee on appliances as you order
 date: 2026-12-24
 type: improvement
 who: All users at pharmacies
