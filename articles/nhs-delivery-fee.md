@@ -13,7 +13,7 @@ You can now see the extra NHS home delivery fee on appliances, right when you se
 
 Some appliances earn an extra NHS payment on top of your standard dispensing fee. It makes a real difference to what an item is worth to you, but it isn't shown in the price.
 
-Now, when an appliance qualifies, e-CASS shows a green tag with the amount. So you have the full picture at the point you buy.
+Now, when you search for an appliance that qualifies, you will see the fee next to reimbursement information, so you have the full picture at the point you buy.
 
 It's matched to your pharmacy, so you see the England & Wales fees or the Scotland stoma fee, whichever applies to you. Click the tag for the details: which part of the Drug Tariff it's in, the fee, and how it's paid.
 
