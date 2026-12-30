@@ -15,16 +15,16 @@ Some appliances earn an extra NHS payment on top of your standard dispensing fee
 
 Now, when you search for an appliance that qualifies, you will see the fee next to reimbursement information, so you have the full picture at the point you buy.
 
-It's matched to your pharmacy, so you see the England & Wales fees or the Scotland stoma fee, whichever applies to you. Click the tag for the details: which part of the Drug Tariff it's in, the fee, and how it's paid.
+It's matched to your pharmacy, so you see the England & Wales fees or the Scotland fees whichever applies to you. Click the tag for the details: which part of the Drug Tariff it's in, the fee, and how it's paid.
 
 The fees update automatically from the latest NHSBSA and NHS Scotland files, checked every day.
 
 :::highlight
 ## The payments you can see
 
-- **+£3.40 NHS Fee Eligible** on qualifying Part IXA appliances, and all of Part IXB and IXC (England & Wales)
-- **+£9.30 NHS Fee Eligible** on catheter kits and intermittent self-catheters, the Bulky Items in Part IXA (England & Wales)
-- **+£3.13 NHS Stoma Fee** on reimbursable stoma appliances (Scotland)
+- **+£3.40 NHS Fee Eligible** on qualifying Part IXA appliances, and all of Part IXB and IXC
+- **+£9.30 NHS Fee Eligible** on catheter kits and intermittent self-catheters, the Bulky Items in Part IXA
+- **+£3.13 NHS Stoma Fee** on reimbursable stoma appliances
 :::
 
 ## How it's paid
