@@ -7,7 +7,7 @@ availability: Available now. There's nothing to switch on.
 works on: e-CASS Web
 where: Product information & pricing, when you search for an appliance
 applies to: England & Wales and Scotland tariffs, matched to your pharmacy
-replaces: Qualifying appliances now show a green fee tag. Nothing else changes.
+replaces: Qualifying appliances now show a green fee tag.
 ---
 You can now see the extra NHS home delivery fee on appliances, right when you search for them.
 
@@ -38,7 +38,7 @@ The fees update automatically from the latest NHSBSA and NHS Scotland files, che
 <ol class="steps" markdown="1">
 <li markdown="1">
 
-Search for an appliance. If it qualifies, you'll see the green fee tag in the info section at the top.
+Search for an appliance. If it qualifies, you'll see the green fee tag in the info section at the top
 
 :::screenshot images/nhs-fee-1-product.png | This catheter earns an extra £9.30 per prescription.
 
